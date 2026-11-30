@@ -1,0 +1,3 @@
+# Local launcher scripts not needed on static hosting, keep if desired or ignore OS junk
+.DS_Store
+Thumbs.db

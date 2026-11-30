@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blender 4.x Studio Academy — Interactive Training & Video Course</title>
+  <meta name="description" content="Learn Blender 4.x from first orbit to final render with 8 structured modules, 23 embedded tutorials, an interactive 3D viewport lab, Principled BSDF shader sandbox, and hotkey drills." />
+  <meta property="og:title" content="Blender 4.x Studio Academy — Interactive Training & Video Course" />
+  <meta property="og:description" content="8-module Blender training site with embedded tutorial videos, live 3D viewport hotkey simulator, and PBR shader sandbox." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e87d0d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='38' fill='%23111'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">B</span>
+        <span>Blender Studio Academy</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#curriculum">Video Curriculum</a>
+        <a href="#labs">3D & Shader Labs</a>
+        <a href="#shortcuts">Hotkey Cheat Sheet</a>
+      </nav>
+      <div class="progress-pill">
+        <div class="progress-track">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+        <span id="overall-progress-text">0 / 8 Modules Complete (0%)</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="file-banner" id="file-protocol-banner" hidden>
+    <strong>Tip for Video Playback:</strong> You opened this page via <code>file://</code>. YouTube blocks embedded players without a local server — double-click <code>start-server.bat</code> (or run <code>python -m http.server 8420</code>) and open <code>http://localhost:8420</code>, or use the <strong>Watch on YouTube ↗</strong> buttons below each video.
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-eyebrow">Blender 4.x Training Portal • Free & Interactive</span>
+        <h1>Learn Blender 3D from First Orbit to Final Render</h1>
+        <p>
+          An 8-module beginner-to-intermediate training site pairing curated Blender 4.0 & official Blender Foundation tutorial videos with live 3D viewport practice, a Principled BSDF shader sandbox, and a searchable shortcut trainer.
+        </p>
+        <div class="hero-actions">
+          <a href="#curriculum" class="btn btn-primary">Start Module 01 →</a>
+          <a href="#labs" class="btn btn-ghost">Try Interactive 3D Viewport</a>
+          <a href="#shortcuts" class="btn btn-ghost">Hotkey Cheat Sheet</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val">8 Modules</div>
+          <div class="stat-lbl">UI, Modeling, Sculpt, Shading, GeoNodes, Render & Anim</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">23 Videos</div>
+          <div class="stat-lbl">Blender 4.0 Donut Series + Official Fundamentals</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">2 Live Labs</div>
+          <div class="stat-lbl">Interactive 3D G/R/S Viewport & PBR Shader Sandbox</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">40+ Keys</div>
+          <div class="stat-lbl">Searchable Blender 4.x Hotkeys + Flash Drill</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="curriculum">
+      <div class="section-heading">
+        <div>
+          <h2>Video Curriculum & Guided Drills</h2>
+          <p>Switch lessons on the left, watch the embedded tutorials, check off hands-on practice steps, and save your own study notes.</p>
+        </div>
+      </div>
+
+      <div class="curriculum-layout">
+        <aside class="module-sidebar" id="module-nav" aria-label="Course Modules"></aside>
+        <article class="lesson-panel" id="lesson-container"></article>
+      </div>
+    </section>
+
+    <section id="labs">
+      <div class="section-heading">
+        <div>
+          <h2>Interactive Blender Practice Labs</h2>
+          <p>Practice Blender's core 3D Viewport hotkeys (<code>G</code>, <code>R</code>, <code>S</code>, <code>X/Y/Z</code>, <code>Tab</code>, <code>Z</code>) and Principled BSDF materials directly in your browser.</p>
+        </div>
+      </div>
+
+      <div class="labs-grid">
+        <!-- 3D Viewport Lab -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <span class="mode-pill" id="vp-mode-badge">Object Mode</span>
+              <div class="pill-row">
+                <button class="mini-btn is-active" data-vp-mesh="cube">Cube</button>
+                <button class="mini-btn" data-vp-mesh="cylinder">Cylinder</button>
+                <button class="mini-btn" data-vp-mesh="torus">Donut</button>
+                <button class="mini-btn" data-vp-mesh="octa">Crystal</button>
+              </div>
+            </div>
+            <div class="pill-row">
+              <button class="mini-btn" data-vp-shading="wireframe">Wire</button>
+              <button class="mini-btn is-active" data-vp-shading="solid">Solid</button>
+              <button class="mini-btn" data-vp-shading="rendered">Rendered</button>
+            </div>
+          </div>
+
+          <div class="viewport-wrap">
+            <canvas id="viewport-canvas" tabindex="0" aria-label="Interactive 3D Blender Viewport"></canvas>
+          </div>
+
+          <div class="vp-controls-strip">
+            <div class="pill-row">
+              <button class="mini-btn" data-vp-modal="G">G Grab</button>
+              <button class="mini-btn" data-vp-modal="R">R Rotate</button>
+              <button class="mini-btn" data-vp-modal="S">S Scale</button>
+              <button class="mini-btn" data-vp-axis="X">X</button>
+              <button class="mini-btn" data-vp-axis="Y">Y</button>
+              <button class="mini-btn" data-vp-axis="Z">Z</button>
+              <button class="mini-btn" id="vp-btn-tab" data-vp-modal="TAB">Tab Edit</button>
+              <button class="mini-btn" data-vp-modal="E">E Extrude Cube</button>
+              <button class="mini-btn mini-btn-confirm" id="vp-btn-confirm" hidden>✓ Apply</button>
+              <button class="mini-btn mini-btn-cancel" id="vp-btn-cancel" hidden>✕ Cancel</button>
+            </div>
+            <div class="pill-row">
+              <button class="mini-btn" data-vp-view="front">1 Front</button>
+              <button class="mini-btn" data-vp-view="right">3 Right</button>
+              <button class="mini-btn" data-vp-view="top">7 Top</button>
+              <button class="mini-btn" data-vp-view="frame">. Frame</button>
+              <button class="mini-btn" data-vp-view="reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="vp-statusbar">
+            <span id="vp-op-status">Click viewport and press G, R, S, Tab, or Z</span>
+            <span id="vp-coords">Loc (0.00, 0.00, 0.00)</span>
+          </div>
+        </div>
+
+        <!-- Shader & Timeline Lab -->
+        <div class="lab-card">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <strong>Principled BSDF & Timeline Lab</strong>
+            </div>
+            <div class="pill-row">
+              <button class="mini-btn is-active" data-sh-preset="plastic">Orange</button>
+              <button class="mini-btn" data-sh-preset="gold">Gold</button>
+              <button class="mini-btn" data-sh-preset="copper">Copper</button>
+              <button class="mini-btn" data-sh-preset="clay">Clay</button>
+              <button class="mini-btn" data-sh-preset="glaze">Glaze</button>
+            </div>
+          </div>
+
+          <div class="shader-body">
+            <canvas id="shader-canvas" width="200" height="200" aria-label="Principled BSDF Material Preview"></canvas>
+            <div class="shader-sliders">
+              <label class="slider-row">
+                <span>Base Color</span>
+                <input type="color" id="sh-color" value="#e87d0d" />
+                <span></span>
+              </label>
+              <label class="slider-row">
+                <span>Metallic</span>
+                <input type="range" id="sh-metallic" min="0" max="1" step="0.01" value="0.15" />
+                <span id="sh-metallic-val">0.15</span>
+              </label>
+              <label class="slider-row">
+                <span>Roughness</span>
+                <input type="range" id="sh-roughness" min="0.05" max="1" step="0.01" value="0.28" />
+                <span id="sh-roughness-val">0.28</span>
+              </label>
+              <label class="slider-row">
+                <span>Coat</span>
+                <input type="range" id="sh-coat" min="0" max="1" step="0.01" value="0.35" />
+                <span id="sh-coat-val">0.35</span>
+              </label>
+              <label class="slider-row">
+                <span>Key Light</span>
+                <input type="range" id="sh-angle" min="-90" max="90" step="1" value="40" />
+                <span id="sh-angle-val">40°</span>
+              </label>
+              <label class="slider-row">
+                <span>Rim Light</span>
+                <input type="range" id="sh-rim" min="0" max="1.2" step="0.05" value="0.65" />
+                <span id="sh-rim-val">0.65</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="timeline-strip">
+            <div class="timeline-top">
+              <div class="pill-row" style="align-items: center;">
+                <button class="mini-btn is-active" id="tl-play-btn">⏸ Pause</button>
+                <span id="tl-frame-readout">Frame 001 / 120</span>
+              </div>
+              <label style="display:flex;align-items:center;gap:6px;">
+                <span>Interpolation:</span>
+                <select id="tl-interp">
+                  <option value="bezier">Bezier (Smooth)</option>
+                  <option value="linear">Linear (Constant)</option>
+                </select>
+              </label>
+            </div>
+            <input type="range" id="tl-scrubber" min="1" max="120" value="1" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shortcuts">
+      <div class="section-heading">
+        <div>
+          <h2>Blender 4.x Hotkey Cheat Sheet & Speed Drill</h2>
+          <p>Filter essential shortcuts by mode or test your muscle memory below.</p>
+        </div>
+      </div>
+
+      <div class="cheatsheet-controls">
+        <div class="pill-row">
+          <button class="mini-btn is-active" data-sc-mode="All">All</button>
+          <button class="mini-btn" data-sc-mode="Navigation">Navigation</button>
+          <button class="mini-btn" data-sc-mode="Object Mode">Object Mode</button>
+          <button class="mini-btn" data-sc-mode="Edit Mode">Edit Mode</button>
+          <button class="mini-btn" data-sc-mode="Sculpt Mode">Sculpt Mode</button>
+          <button class="mini-btn" data-sc-mode="Render & Anim">Render & Anim</button>
+        </div>
+        <input type="search" id="shortcut-search" class="search-input" placeholder="Search shortcuts (e.g. Extrude, Bevel, Tab)..." />
+      </div>
+
+      <div class="shortcut-grid" id="shortcut-grid"></div>
+
+      <div class="flash-drill-card">
+        <div class="flash-drill-left">
+          <div id="flash-drill-prompt"></div>
+          <div class="flash-drill-options" id="flash-drill-options"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+          <strong id="flash-drill-score">Streak Score: 0 / 0</strong>
+          <button class="btn btn-primary" id="flash-drill-next">Next Shortcut Challenge →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Blender Studio Academy • Official Blender documentation: <a href="https://docs.blender.org/manual/en/latest/" target="_blank" rel="noopener noreferrer">docs.blender.org</a> • Download Blender free at <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer">blender.org</a>
+  </footer>
+
+  <script src="data/curriculum.js"></script>
+  <script src="data/shortcuts.js"></script>
+  <script src="js/viewport-lab.js"></script>
+  <script src="js/shader-lab.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
